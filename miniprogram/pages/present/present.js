@@ -1,4 +1,6 @@
 const { isCrisis } = require('../../lib/crisisScan.js')
+const { createFieldNotes } = require('../../lib/fieldNotes.js')
+const wxStore = require('../../utils/wxStore.js')
 
 Page({
   data: { phase: 'idle', original: '', echo: '', angles: [], current: null },
@@ -45,6 +47,64 @@ Page({
     const current = this.data.angles.find((a) => a.id === id)
     if (current) this.setData({ current })
   },
-  onEdit() {},
-  onAccept() {}
+  onEdit() {
+    const current = this.data.current
+    if (!current) return
+    const content = current.line
+    wx.showModal({
+      title: '改几个字',
+      content,
+      editable: true,
+      success: (e) => {
+        if (!e.confirm) return
+        const line = (e.detail && e.detail.value) || content
+        const angles = this.data.angles.map((a) => (
+          a.id === current.id ? Object.assign({}, a, { line }) : a
+        ))
+        this.setData({
+          current: Object.assign({}, current, { line }),
+          angles
+        })
+      }
+    })
+  },
+  onAccept() {
+    const notes = createFieldNotes(wxStore)
+    const current = this.data.current
+    if (!current) return
+    try {
+      notes.add({
+        original: this.data.original,
+        echo: this.data.echo,
+        anglesUsed: this.data.angles.map((a) => a.id),
+        acceptedId: current.id,
+        acceptedLine: current.line,
+        nextBeat: current.next_beat || '',
+        mood: null
+      })
+    } catch (e) {
+      if (e.code === 'quota') {
+        wx.showModal({
+          title: '本机空间满了',
+          content: '请先导出场记或登录后同步。',
+          showCancel: false
+        })
+        return
+      }
+      throw e
+    }
+    this.setData({ phase: 'done' })
+  },
+  onViewLog() {
+    wx.switchTab({ url: '/pages/log/log' })
+  },
+  onAgain() {
+    this.setData({
+      original: '',
+      echo: '',
+      angles: [],
+      current: null,
+      phase: 'idle'
+    })
+  }
 })
