@@ -2,6 +2,12 @@ const { isCrisis } = require('../../lib/crisisScan.js')
 
 Page({
   data: { phase: 'idle', original: '', echo: '', angles: [], current: null },
+  onShow() {
+    if (wx.getStorageSync('clearPresent')) {
+      this.setData({ original: '', phase: 'idle' })
+      wx.removeStorageSync('clearPresent')
+    }
+  },
   onInput(e) { this.setData({ original: e.detail.value }) },
   async onSubmit() {
     const original = (this.data.original || '').trim().slice(0, 500)

@@ -1,1 +1,10 @@
-<text>求助</text>
+<view class="stage">
+  <view class="line">你值得被帮助，这里不是合适的地方继续切机位。</view>
+  <view class="list">
+    <view wx:for="{{hotlines}}" wx:key="tel" class="hotline" data-tel="{{item.tel}}" bindtap="onCall">
+      <view class="name">{{item.name}}</view>
+      <view class="tel">{{item.display}}</view>
+    </view>
+  </view>
+  <button class="cta" bindtap="onBack">返回在场</button>
+</view>
