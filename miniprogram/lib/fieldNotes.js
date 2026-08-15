@@ -44,6 +44,30 @@ function createFieldNotes(store) {
     },
     update(id, patch) {
       write(read().map((n) => n.id === id ? Object.assign({}, n, patch) : n))
+    },
+    importRemote(rows) {
+      const list = read()
+      const have = new Set(list.map((n) => n.id))
+      let added = 0
+      for (const row of rows || []) {
+        if (!row || !row.id || have.has(row.id)) continue
+        list.push({
+          id: row.id,
+          createdAt: row.createdAt,
+          original: row.original,
+          echo: row.echo || '',
+          anglesUsed: row.anglesUsed || [],
+          acceptedId: row.acceptedId,
+          acceptedLine: row.acceptedLine,
+          nextBeat: row.nextBeat || '',
+          mood: row.mood == null ? null : row.mood,
+          synced: true
+        })
+        have.add(row.id)
+        added++
+      }
+      if (added) write(list)
+      return added
     }
   }
 }

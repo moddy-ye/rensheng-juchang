@@ -1,5 +1,5 @@
 <view class="stage">
-  <view class="lede">场记只在这台手机。</view>
+  <view class="lede">{{syncOn ? '打开同步后，场记会到云端。' : '场记只在这台手机。'}}</view>
 
   <view class="group">
     <view class="row" bindtap="onExport">
@@ -11,9 +11,12 @@
     <view class="row" bindtap="onCrisis">
       <view class="label">危机资源</view>
     </view>
-    <view class="row off">
-      <view class="label">登录与同步</view>
-      <view class="hint">稍后</view>
+    <view class="row" bindtap="onToggleSync">
+      <view class="label">登录后同步</view>
+      <view class="hint">{{syncOn ? '已开' : '未开'}}</view>
+    </view>
+    <view class="row" bindtap="onDeleteCloud">
+      <view class="label">删除云端副本</view>
     </view>
   </view>
 
@@ -24,6 +27,6 @@
 
   <view class="block">
     <view class="kicker">隐私</view>
-    <view class="copy">原句用于生成。场记存在这台手机。云同步可选，以后再开。你可以随时删除。</view>
+    <view class="copy">原句用于生成。场记存在这台手机。打开同步后会上传到云端。你可以随时删除。</view>
   </view>
 </view>

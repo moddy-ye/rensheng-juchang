@@ -1,6 +1,7 @@
 const plugin = requirePlugin('WechatSI')
 const { isCrisis } = require('../../lib/crisisScan.js')
 const { createFieldNotes } = require('../../lib/fieldNotes.js')
+const cloudSync = require('../../lib/cloudSync.js')
 const wxStore = require('../../utils/wxStore.js')
 
 Page({
@@ -104,6 +105,7 @@ Page({
         nextBeat: current.next_beat || '',
         mood: null
       })
+      if (cloudSync.isOn()) cloudSync.pushPending(notes).catch(() => {})
     } catch (e) {
       if (e.code === 'quota') {
         wx.showModal({

@@ -44,6 +44,27 @@ test('list is newest first', () => {
   assert.deepEqual(ids, [b.id, a.id])
 })
 
+test('importRemote adds missing ids as synced and skips duplicates', () => {
+  const notes = createFieldNotes(memoryStore())
+  const local = notes.add({
+    original: '本机已有', echo: '', anglesUsed: [], acceptedId: 'friend', acceptedLine: 'a', nextBeat: '', mood: null
+  })
+  notes.importRemote([
+    {
+      id: local.id, createdAt: local.createdAt, original: '本机已有', echo: '',
+      anglesUsed: [], acceptedId: 'friend', acceptedLine: 'a', nextBeat: '', mood: null
+    },
+    {
+      id: 'cloud_1', createdAt: 2, original: '云上的', echo: '',
+      anglesUsed: ['next'], acceptedId: 'next', acceptedLine: 'y', nextBeat: '', mood: null
+    }
+  ])
+  const list = notes.list()
+  assert.equal(list.length, 2)
+  assert.equal(list.find((n) => n.id === 'cloud_1').synced, true)
+  assert.equal(list.filter((n) => n.id === local.id).length, 1)
+})
+
 test('quota exceeded surfaces error code', () => {
   const store = {
     get() { return [] },
