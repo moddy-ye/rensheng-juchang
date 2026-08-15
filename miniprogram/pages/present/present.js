@@ -57,7 +57,7 @@ Page({
       editable: true,
       success: (e) => {
         if (!e.confirm) return
-        const line = (e.detail && e.detail.value) || content
+        const line = (e.content != null && String(e.content) !== '') ? String(e.content) : content
         const angles = this.data.angles.map((a) => (
           a.id === current.id ? Object.assign({}, a, { line }) : a
         ))
