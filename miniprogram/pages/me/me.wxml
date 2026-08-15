@@ -1,1 +1,29 @@
-<text>我的</text>
+<view class="stage">
+  <view class="lede">场记只在这台手机。</view>
+
+  <view class="group">
+    <view class="row" bindtap="onExport">
+      <view class="label">导出场记</view>
+    </view>
+    <view class="row" bindtap="onClear">
+      <view class="label">清空本机</view>
+    </view>
+    <view class="row" bindtap="onCrisis">
+      <view class="label">危机资源</view>
+    </view>
+    <view class="row off">
+      <view class="label">登录与同步</view>
+      <view class="hint">稍后</view>
+    </view>
+  </view>
+
+  <view class="block">
+    <view class="kicker">关于</view>
+    <view class="copy">这是认知练习，不能替代专业心理健康服务。</view>
+  </view>
+
+  <view class="block">
+    <view class="kicker">隐私</view>
+    <view class="copy">原句用于生成。场记存在这台手机。云同步可选，以后再开。你可以随时删除。</view>
+  </view>
+</view>
