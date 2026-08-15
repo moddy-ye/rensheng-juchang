@@ -1,0 +1,6 @@
+.worktrees/
+node_modules/
+miniprogram_npm/
+cloudfunctions/**/node_modules/
+.env
+.DS_Store
