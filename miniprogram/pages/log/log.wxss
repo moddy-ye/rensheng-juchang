@@ -1,0 +1,129 @@
+.stage {
+  min-height: 100vh;
+  padding: 40rpx 32rpx 64rpx;
+  box-sizing: border-box;
+}
+
+.top {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  margin-bottom: 24rpx;
+}
+
+.clear {
+  font-size: 26rpx;
+  line-height: 1.4;
+  color: #6b6560;
+  padding: 8rpx 0;
+}
+
+.empty {
+  padding: 160rpx 24rpx 0;
+  font-size: 30rpx;
+  line-height: 1.65;
+  color: #6b6560;
+  text-align: center;
+}
+
+.swipe {
+  position: relative;
+  margin-bottom: 24rpx;
+  overflow: hidden;
+}
+
+.ghost {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.area {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sheet {
+  width: calc(100% + 160rpx);
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+}
+
+.card {
+  width: calc(100% - 160rpx);
+  flex-shrink: 0;
+  background: #f4f1ea;
+  border: 1rpx solid #1c1b19;
+  padding: 28rpx 24rpx;
+  box-sizing: border-box;
+  min-height: 100%;
+}
+
+.ghost .card {
+  width: 100%;
+}
+
+.del {
+  width: 160rpx;
+  flex-shrink: 0;
+  background: #1c1b19;
+  color: #f4f1ea;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.time {
+  font-size: 22rpx;
+  line-height: 1.4;
+  color: #6b6560;
+}
+
+.label {
+  margin-top: 20rpx;
+  font-size: 22rpx;
+  line-height: 1.4;
+  color: #6b6560;
+}
+
+.body {
+  margin-top: 8rpx;
+  font-size: 30rpx;
+  line-height: 1.6;
+  color: #1c1b19;
+}
+
+.cams {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  line-height: 1.45;
+  color: #6b6560;
+}
+
+.moods {
+  display: flex;
+  flex-direction: row;
+  margin-top: 24rpx;
+}
+
+.mood {
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  text-align: center;
+  margin-right: 16rpx;
+  font-size: 28rpx;
+  color: #6b6560;
+  border: 1rpx solid #c9c4bb;
+  box-sizing: border-box;
+}
+
+.mood.on {
+  color: #f4f1ea;
+  background: #1c1b19;
+  border-color: #1c1b19;
+}

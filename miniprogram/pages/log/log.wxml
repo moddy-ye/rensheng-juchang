@@ -1,1 +1,54 @@
-<text>场记</text>
+<template name="noteCard">
+  <view class="card">
+    <view class="time">{{item.datetime}}</view>
+    <view class="label">原句</view>
+    <view class="body">{{item.original}}</view>
+    <view class="label">收下的新句</view>
+    <view class="body">{{item.acceptedLine}}</view>
+    <view wx:if="{{item.cameras}}" class="cams">{{item.cameras}}</view>
+    <view class="moods">
+      <view
+        wx:for="{{moods}}"
+        wx:for-item="n"
+        wx:key="*this"
+        class="mood {{item.mood===n?'on':''}}"
+        data-id="{{item.id}}"
+        data-mood="{{n}}"
+        catchtap="onMood"
+      >{{n}}</view>
+    </view>
+  </view>
+</template>
+
+<view class="stage">
+  <view wx:if="{{notes.length}}" class="top">
+    <view class="clear" bindtap="onClear">清空全部</view>
+  </view>
+
+  <view wx:if="{{!notes.length}}" class="empty">还没有场次。在场写一句就行。</view>
+
+  <view wx:else class="list">
+    <view class="swipe" wx:for="{{notes}}" wx:key="id">
+      <view class="ghost">
+        <template is="noteCard" data="{{item, moods}}"/>
+      </view>
+      <movable-area class="area">
+        <movable-view
+          class="sheet"
+          direction="horizontal"
+          inertia="{{false}}"
+          out-of-bounds="{{false}}"
+          damping="40"
+          friction="10"
+          x="{{item.x}}"
+          data-id="{{item.id}}"
+          bindchange="onSwipeChange"
+          bindtouchend="onSwipeEnd"
+        >
+          <template is="noteCard" data="{{item, moods}}"/>
+          <view class="del" data-id="{{item.id}}" catchtap="onRemove">删除</view>
+        </movable-view>
+      </movable-area>
+    </view>
+  </view>
+</view>
