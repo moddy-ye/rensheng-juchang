@@ -10,6 +10,8 @@ function buildSeasonReport(notes, now) {
     .sort((a, b) => a.createdAt - b.createdAt)
 
   if (inWindow.length < MIN_COUNT) return { visible: false }
+  const span = inWindow[inWindow.length - 1].createdAt - inWindow[0].createdAt
+  if (span < MIN_SPAN_MS) return { visible: false }
 
   const counts = {}
   for (const n of inWindow) {
@@ -18,11 +20,8 @@ function buildSeasonReport(notes, now) {
     counts[id] = (counts[id] || 0) + 1
   }
   const topCameras = Object.keys(counts)
-    .sort((a, b) => counts[b] - counts[a] || b.localeCompare(a))
+    .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b))
     .slice(0, 2)
-
-  const span = inWindow[inWindow.length - 1].createdAt - inWindow[0].createdAt
-  if (span < MIN_SPAN_MS) return { visible: false, count: inWindow.length, topCameras }
 
   const firstName = CAMERAS[topCameras[0]] ? CAMERAS[topCameras[0]].name : topCameras[0]
   const blurb = firstName ? `这季你最常从${firstName}把自己拉出来。` : ''

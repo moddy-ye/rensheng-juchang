@@ -39,13 +39,24 @@ test('visible with 8 notes spanning 60+ days in 90-day window', () => {
   const r = buildSeasonReport(notes, now)
   assert.equal(r.visible, true)
   assert.equal(r.count, 8)
-  assert.deepEqual(r.topCameras, ['friend', 'kind'])
+  assert.deepEqual(r.topCameras, ['friend', 'evidence'])
   assert.match(r.blurb, /朋友机位/)
 })
 
 test('ignores notes older than 90 days', () => {
-  const notes = [note(120, 'kind'), ...Array.from({ length: 8 }, (_, i) => note(80 - i * 8, 'next'))]
+  const notes = [
+    note(120, 'kind'),
+    note(80, 'next'),
+    note(70, 'next'),
+    note(60, 'next'),
+    note(50, 'next'),
+    note(40, 'next'),
+    note(30, 'next'),
+    note(20, 'next'),
+    note(5, 'next')
+  ]
   const r = buildSeasonReport(notes, now)
+  assert.equal(r.visible, true)
   assert.equal(r.count, 8)
   assert.equal(r.topCameras[0], 'next')
 })
