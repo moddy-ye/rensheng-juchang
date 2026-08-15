@@ -1,1 +1,7 @@
-<text>本季场记</text>
+<view class="stage">
+  <view wx:if="{{visible}}">
+    <view class="count">{{count}} 条</view>
+    <view class="cams">{{cameras}}</view>
+    <view class="blurb">{{blurb}}</view>
+  </view>
+</view>

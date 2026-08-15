@@ -1,5 +1,6 @@
 const { createFieldNotes } = require('../../lib/fieldNotes.js')
 const { CAMERAS } = require('../../lib/cameras.js')
+const { buildSeasonReport } = require('../../lib/seasonReport.js')
 
 function pad(n) {
   return n < 10 ? '0' + n : String(n)
@@ -26,7 +27,8 @@ function viewNotes(list) {
 Page({
   data: {
     notes: [],
-    moods: [1, 2, 3, 4, 5]
+    moods: [1, 2, 3, 4, 5],
+    seasonVisible: false
   },
   onShow() {
     this._notes = createFieldNotes(require('../../utils/wxStore.js'))
@@ -36,7 +38,15 @@ Page({
     this.refresh()
   },
   refresh() {
-    this.setData({ notes: viewNotes(this._notes.list()) })
+    const list = this._notes.list()
+    const report = buildSeasonReport(list, Date.now())
+    this.setData({
+      notes: viewNotes(list),
+      seasonVisible: !!(report && report.visible)
+    })
+  },
+  onSeason() {
+    wx.navigateTo({ url: '/pages/season/season' })
   },
   onMood(e) {
     const id = e.currentTarget.dataset.id

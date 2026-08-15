@@ -21,8 +21,10 @@
 </template>
 
 <view class="stage">
-  <view wx:if="{{notes.length}}" class="top">
-    <view class="clear" bindtap="onClear">清空全部</view>
+  <view wx:if="{{notes.length || seasonVisible}}" class="top">
+    <view wx:if="{{seasonVisible}}" class="season" bindtap="onSeason">本季场记</view>
+    <view wx:else></view>
+    <view wx:if="{{notes.length}}" class="clear" bindtap="onClear">清空全部</view>
   </view>
 
   <view wx:if="{{!notes.length}}" class="empty">还没有场次。在场写一句就行。</view>
