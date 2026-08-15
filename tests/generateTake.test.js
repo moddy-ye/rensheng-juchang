@@ -35,6 +35,20 @@ test('fills three picked cameras and drops hallucinated ids', async () => {
   assert.equal(out.angles.length, 3)
 })
 
+test('safety blocked returns blocked and skips llm', async () => {
+  let called = false
+  const out = await generateTake(
+    { original: '这句只是普通牢骚' },
+    { complete: async () => { called = true; return '{}' } },
+    { check: async () => ({ blocked: true }) }
+  )
+  assert.equal(out.blocked, true)
+  assert.equal(out.crisis, false)
+  assert.equal(out.echo, '')
+  assert.deepEqual(out.angles, [])
+  assert.equal(called, false)
+})
+
 test('model crisis flag wins after llm', async () => {
   const out = await generateTake(
     { original: '我好累' },

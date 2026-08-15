@@ -41,6 +41,11 @@ Page({
     try {
       const res = await wx.cloud.callFunction({ name: 'generateTake', data: { original } })
       const out = res.result
+      if (out.blocked) {
+        wx.showToast({ title: '换种说法再写', icon: 'none' })
+        this.setData({ phase: 'idle' })
+        return
+      }
       if (out.crisis) {
         wx.navigateTo({ url: '/pages/crisis/crisis' })
         this.setData({ phase: 'idle', original: '', echo: '' })

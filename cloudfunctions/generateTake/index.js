@@ -7,10 +7,36 @@ function emptyCrisis(echo) {
   return { echo: echo || '你值得被帮助，这里不适合继续切机位。', crisis: true, angles: [] }
 }
 
-async function generateTake(event, llm) {
+function blocked() {
+  return { blocked: true, crisis: false, echo: '', angles: [] }
+}
+
+async function cloudMsgSecCheck(text) {
+  const cloud = require('wx-server-sdk')
+  cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
+  try {
+    const res = await cloud.openapi.security.msgSecCheck({ content: text })
+    const suggest = res && res.result && res.result.suggest
+    if (suggest === 'risky' || (res && res.errCode && res.errCode !== 0)) {
+      return { blocked: true }
+    }
+    return { blocked: false }
+  } catch (e) {
+    if (e && e.errCode === 87014) return { blocked: true }
+    throw e
+  }
+}
+
+async function generateTake(event, llm, safety) {
   const original = String((event && event.original) || '').trim().slice(0, 500)
   if (!original) throw new Error('original required')
   if (isCrisis(original)) return emptyCrisis()
+
+  const check = safety && safety.check
+  if (typeof check === 'function') {
+    const s = await check(original)
+    if (s && s.blocked) return blocked()
+  }
 
   const scene = classifyScene(original)
   const ids = pickCameras(scene)
@@ -41,7 +67,7 @@ async function generateTake(event, llm) {
 }
 
 exports.main = async (event) => {
-  return generateTake(event)
+  return generateTake(event, null, { check: cloudMsgSecCheck })
 }
 
 module.exports.generateTake = generateTake
