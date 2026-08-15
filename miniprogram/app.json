@@ -18,9 +18,9 @@
     "backgroundColor": "#f4f1ea",
     "borderStyle": "white",
     "list": [
-      { "pagePath": "pages/present/present", "text": "在场" },
-      { "pagePath": "pages/log/log", "text": "场记" },
-      { "pagePath": "pages/me/me", "text": "我的" }
+      { "pagePath": "pages/present/present", "text": "在场", "iconPath": "assets/tab.png", "selectedIconPath": "assets/tab-on.png" },
+      { "pagePath": "pages/log/log", "text": "场记", "iconPath": "assets/tab.png", "selectedIconPath": "assets/tab-on.png" },
+      { "pagePath": "pages/me/me", "text": "我的", "iconPath": "assets/tab.png", "selectedIconPath": "assets/tab-on.png" }
     ]
   },
   "style": "v2",

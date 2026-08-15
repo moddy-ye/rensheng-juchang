@@ -1,1 +1,19 @@
-<text>在场</text>
+<view class="stage">
+  <view class="monitor main">
+    <view wx:if="{{echo}}" class="echo">{{echo}}</view>
+    <textarea wx:if="{{phase==='idle'}}" class="input" maxlength="500" placeholder="此刻卡在哪一句？" value="{{original}}" bindinput="onInput" />
+    <view wx:elif="{{phase==='ready'}}" class="line">{{current.line}}</view>
+    <view wx:elif="{{phase==='loading'}}" class="line muted">正在切机位…</view>
+  </view>
+  <button wx:if="{{phase==='idle'}}" class="cta" bindtap="onSubmit">在场</button>
+  <view wx:if="{{phase==='ready'}}" class="row">
+    <view wx:for="{{angles}}" wx:key="id" class="monitor mini {{item.id===current.id?'on':''}}" data-id="{{item.id}}" bindtap="onCut">
+      <view class="cam">{{item.name}}</view>
+      <view class="prev">{{item.line}}</view>
+    </view>
+  </view>
+  <view wx:if="{{phase==='ready'}}" class="actions">
+    <button bindtap="onEdit">改几个字</button>
+    <button bindtap="onAccept">这条过了</button>
+  </view>
+</view>
