@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/present/present",
+    "pages/log/log",
+    "pages/me/me",
+    "pages/crisis/crisis",
+    "pages/season/season"
+  ],
+  "window": {
+    "navigationBarTitleText": "人生剧场",
+    "navigationBarBackgroundColor": "#f4f1ea",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f1ea"
+  },
+  "tabBar": {
+    "color": "#6b6560",
+    "selectedColor": "#1c1b19",
+    "backgroundColor": "#f4f1ea",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/present/present", "text": "在场" },
+      { "pagePath": "pages/log/log", "text": "场记" },
+      { "pagePath": "pages/me/me", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
