@@ -1,9 +1,26 @@
+const plugin = requirePlugin('WechatSI')
 const { isCrisis } = require('../../lib/crisisScan.js')
 const { createFieldNotes } = require('../../lib/fieldNotes.js')
 const wxStore = require('../../utils/wxStore.js')
 
 Page({
   data: { phase: 'idle', original: '', echo: '', angles: [], current: null },
+  onLoad() {
+    this.recordManager = plugin.getRecordRecognitionManager()
+    this.recordManager.onStop = (res) => {
+      const text = (res && res.result) || ''
+      if (text) this.setData({ original: (this.data.original || '') + text })
+    }
+    this.recordManager.onError = () => {
+      wx.showToast({ title: '没听清，改打字吧', icon: 'none' })
+    }
+  },
+  onSpeakStart() {
+    this.recordManager.start({ duration: 30000, lang: 'zh_CN' })
+  },
+  onSpeakEnd() {
+    this.recordManager.stop()
+  },
   onShow() {
     if (wx.getStorageSync('clearPresent')) {
       this.setData({ original: '', phase: 'idle' })

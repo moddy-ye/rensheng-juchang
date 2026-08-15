@@ -1,7 +1,10 @@
 <view class="stage">
   <view class="monitor main">
     <view wx:if="{{echo && phase!=='done'}}" class="echo">{{echo}}</view>
-    <textarea wx:if="{{phase==='idle'}}" class="input" maxlength="500" placeholder="此刻卡在哪一句？" value="{{original}}" bindinput="onInput" />
+    <view wx:if="{{phase==='idle'}}" class="idle-input">
+      <textarea class="input" maxlength="500" placeholder="此刻卡在哪一句？" value="{{original}}" bindinput="onInput" />
+      <button class="speak" bindtouchstart="onSpeakStart" bindtouchend="onSpeakEnd">说</button>
+    </view>
     <view wx:elif="{{phase==='ready' || phase==='done'}}" class="line">{{current.line}}</view>
     <view wx:elif="{{phase==='loading'}}" class="line muted">正在切机位…</view>
     <view wx:if="{{phase==='done' && current.next_beat}}" class="next-beat">下一场：{{current.next_beat}}</view>

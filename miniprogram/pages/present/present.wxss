@@ -22,6 +22,10 @@
   margin-bottom: 24rpx;
 }
 
+.idle-input {
+  position: relative;
+}
+
 .input {
   width: 100%;
   min-height: 280rpx;
@@ -30,6 +34,25 @@
   line-height: 1.65;
   color: #1c1b19;
   background: transparent;
+}
+
+.speak {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 80rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0;
+  margin: 0;
+  font-size: 26rpx;
+  background: #1c1b19;
+  color: #f4f1ea;
+  border-radius: 0;
+}
+
+.speak::after {
+  border: none;
 }
 
 .line {
